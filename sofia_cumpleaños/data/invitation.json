@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "editionLabel": "EDICIÓN ESPECIAL · EL BRINDIS DEL AÑO",
+    "issueTag": "N.º 30 · CELEBRACIÓN PRIVADA"
+  },
+  "honoree": {
+    "firstName": "Valeria",
+    "lastName": "Mendoza",
+    "age": "30",
+    "heroPhoto": "assets/images/hero-portrait.jpeg",
+    "heroPhotoAlt": "Retrato editorial de Valeria Mendoza"
+  },
+  "manifesto": {
+    "eyebrow": "APERTURA DE LA NOCHE",
+    "quote": "Hay momentos que merecen celebrarse con calma, buena compañía y una copa en alto. Esta noche brindamos por lo vivido, por lo que llega y por compartirlo juntos.",
+    "signature": "— Valeria"
+  },
+  "event": {
+    "dateISO": "2026-12-19T20:30:00-04:00",
+    "dayNumber": "19",
+    "monthYear": "DICIEMBRE · 2026",
+    "dayOfWeek": "SÁBADO",
+    "timeLabel": "20:30 HRS",
+    "city": "TARIJA, BOLIVIA"
+  },
+  "itinerary": [
+    {
+      "time": "20:30",
+      "title": "Recepción & Copa de Bienvenida",
+      "detail": "Encuentro inicial con cócteles de autor y música lounge."
+    },
+    {
+      "time": "21:45",
+      "title": "El Brindis Principal",
+      "detail": "Palabras de apertura y brindis central de la noche."
+    },
+    {
+      "time": "22:15",
+      "title": "Cena & Sobremesa",
+      "detail": "Degustación nocturna en mesa compartida."
+    },
+    {
+      "time": "23:30",
+      "title": "Noche de Celebración",
+      "detail": "Música, baile y pista abierta hasta el cierre."
+    }
+  ],
+  "venue": {
+    "name": "Terraza & Salón La Cava",
+    "address": "Av. Las Américas esq. Calle Bolívar, Zona Centro",
+    "mapsUrl": "https://maps.google.com/?q=-21.5355,-64.7296",
+    "dressCode": {
+      "title": "Cocktail Nocturno / Elegante",
+      "note": "Sugerencia de paleta: tonos oscuros, borgoña, negro o destellos champagne."
+    }
+  },
+  "gallery": [
+    {
+      "src": "assets/images/gallery-01.jpeg",
+      "alt": "Brindis nocturno",
+      "caption": "01 / EL BRINDIS"
+    },
+    {
+      "src": "assets/images/gallery-02.jpeg",
+      "alt": "Retrato editorial en celebración",
+      "caption": "02 / LA NOCHE"
+    },
+    {
+      "src": "assets/images/gallery-03.jpeg",
+      "alt": "Detalle de celebración",
+      "caption": "03 / EL ENCUENTRO"
+    }
+  ],
+  "music": {
+    "enabled": true,
+    "youtubeVideoId": "vBy7FaapGRo",
+    "trackLabel": "Best Part · Ambiente"
+  },
+  "rsvp": {
+    "deadlineText": "Por favor confirma tu asistencia hasta el 14 de diciembre.",
+    "whatsappPhone": "59170000000",
+    "closingNote": "Tu presencia es el mejor detalle de esta edición."
+  }
+}

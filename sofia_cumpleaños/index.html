@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edición Especial · El Brindis del Año</title>
+
+  <!-- Google Fonts: Bodoni Moda + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN + Tokens Editorial -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            champagne: '#F6EFE6',
+            blush: '#E8CFCB',
+            burgundy: '#5E1924',
+            ink: '#141112',
+          },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="bg-champagne text-ink font-sans antialiased selection:bg-burgundy selection:text-champagne">
+
+  <!-- Contenedor oculto para YouTube IFrame API -->
+  <div id="yt-audio-host" class="yt-hidden-player" aria-hidden="true"></div>
+
+  <!-- Control flotante minimalista de audio -->
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="Activar o pausar música ambiental"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 border border-ink/25 bg-champagne/90 px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] text-ink backdrop-blur-md transition hover:border-burgundy hover:text-burgundy"
+  >
+    <span id="music-spark" class="inline-block text-burgundy">✦</span>
+    <span id="music-status">Play · Música</span>
+  </button>
+
+  <!-- =========================================================
+       PORTADA A: Cabecera de Edición + Retrato Superpuesto
+  ========================================================== -->
+  <header class="relative min-h-screen bg-champagne px-5 pt-6 pb-14 md:px-10">
+    <div class="mx-auto max-w-2xl">
+      <!-- Barra superior editorial -->
+      <div class="flex items-center justify-between border-y border-ink/20 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-ink/80">
+        <span id="edition-label">EDICIÓN ESPECIAL · EL BRINDIS DEL AÑO</span>
+        <span class="text-burgundy">✦</span>
+        <span id="issue-tag" class="hidden sm:inline">CELEBRACIÓN PRIVADA</span>
+      </div>
+
+      <!-- Retrato principal + Número Display Superpuesto -->
+      <div class="relative mt-8 flex flex-col items-center">
+        <div class="editorial-frame relative w-full max-w-[360px] sm:max-w-[400px]">
+          <div class="aspect-[4/5] w-full overflow-hidden border border-ink/15 bg-blush/40">
+            <img
+              id="hero-photo"
+              src="assets/images/hero-portrait.jpeg"
+              alt="Retrato de la cumpleañera"
+              class="editorial-photo h-full w-full object-cover"
+            />
+          </div>
+
+          <!-- Número de gran escala superpuesto en esquina inferior derecha -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -bottom-7 -right-3 select-none sm:-right-8"
+          >
+            <span
+              id="hero-age"
+              class="font-serif text-[5.5rem] font-normal leading-none tracking-tight text-burgundy sm:text-[7rem]"
+            >
+              30
+            </span>
+          </div>
+        </div>
+
+        <!-- Nombre y metadatos de portada -->
+        <div class="mt-10 w-full max-w-md text-center">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-burgundy">
+            EL BRINDIS DE
+          </p>
+          <h1 class="mt-1 font-serif text-4xl font-normal tracking-tight text-ink sm:text-6xl">
+            <span id="honoree-first">Valeria</span>
+            <span id="honoree-last" class="italic font-normal">Mendoza</span>
+          </h1>
+
+          <div class="mx-auto mt-5 flex items-center justify-center gap-4 border-t border-ink/15 pt-4 text-xs uppercase tracking-[0.2em] text-ink/75">
+            <span id="hero-date">19 · DIC · 2026</span>
+            <span class="text-burgundy">✦</span>
+            <span id="hero-city">TARIJA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         BLOQUE 1: Manifiesto / Apertura de la Noche (#E8CFCB)
+    ========================================================== -->
+    <section class="border-t border-ink/15 bg-blush px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-xl text-center">
+        <span class="text-xs text-burgundy">✦</span>
+        <p id="manifesto-eyebrow" class="mt-2 text-[11px] font-medium uppercase tracking-[0.25em] text-burgundy">
+          APERTURA DE LA NOCHE
+        </p>
+        <blockquote
+          id="manifesto-quote"
+          class="mt-5 font-serif text-2xl italic leading-relaxed text-ink sm:text-3xl"
+        >
+          “Hay momentos que merecen celebrarse con calma, buena compañía y una copa en alto.”
+        </blockquote>
+        <div class="mx-auto mt-6 h-px w-16 bg-burgundy/40"></div>
+        <p id="manifesto-signature" class="mt-4 text-xs uppercase tracking-[0.22em] text-ink/80">
+          — Valeria
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE 2: Cuenta Regresiva & Fecha Clave (#F6EFE6)
+    ========================================================== -->
+    <section class="border-t border-ink/15 bg-champagne px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-2xl">
+        <div class="flex flex-col items-center justify-between gap-6 border-b border-ink/15 pb-8 sm:flex-row">
+          <div class="text-center sm:text-left">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-burgundy">FECHA RESERVADA</p>
+            <p id="event-month-year" class="mt-1 font-serif text-2xl text-ink sm:text-3xl">
+              DICIEMBRE · 2026
+            </p>
+            <p id="event-day-time" class="mt-1 text-xs uppercase tracking-[0.2em] text-ink/75">
+              SÁBADO · 20:30 HRS
+            </p>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-ink/60">DÍA</span>
+            <span id="event-day-number" class="font-serif text-6xl leading-none text-burgundy sm:text-7xl">
+              19
+            </span>
+          </div>
+        </div>
+
+        <!-- Contador regresivo limpio -->
+        <div class="mt-8">
+          
+          <div id="countdown-grid" class="mt-5 grid grid-cols-4 divide-x divide-ink/15 border border-ink/15 bg-champagne">
+            <div class="py-4 text-center">
+              <span id="cd-days" class="block font-serif text-3xl text-ink sm:text-4xl">00</span>
+              <span class="mt-1 block text-[10px] uppercase tracking-[0.2em] text-ink/65">Días</span>
+            </div>
+            <div class="py-4 text-center">
+              <span id="cd-hours" class="block font-serif text-3xl text-ink sm:text-4xl">00</span>
+              <span class="mt-1 block text-[10px] uppercase tracking-[0.2em] text-ink/65">Horas</span>
+            </div>
+            <div class="py-4 text-center">
+              <span id="cd-minutes" class="block font-serif text-3xl text-ink sm:text-4xl">00</span>
+              <span class="mt-1 block text-[10px] uppercase tracking-[0.2em] text-ink/65">Min</span>
+            </div>
+            <div class="py-4 text-center">
+              <span id="cd-seconds" class="block font-serif text-3xl text-burgundy sm:text-4xl">00</span>
+              <span class="mt-1 block text-[10px] uppercase tracking-[0.2em] text-ink/65">Seg</span>
+            </div>
+          </div>
+          <p id="countdown-status" class="mt-3 text-center text-xs italic text-burgundy"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE 3: Itinerario / Momentos del Brindis (#5E1924)
+    ========================================================== -->
+    <section class="bg-burgundy px-6 py-16 text-champagne md:py-20">
+      <div class="mx-auto max-w-2xl">
+        <div class="flex items-center justify-between border-b border-champagne/20 pb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-blush">PROGRAMA DE LA VELADA</p>
+            <h2 class="mt-1 font-serif text-3xl font-normal text-champagne sm:text-4xl">
+              Momentos del Brindis
+            </h2>
+          </div>
+          <span class="text-lg text-blush">✦</span>
+        </div>
+
+        <ol id="itinerary-list" class="mt-6 divide-y divide-champagne/15">
+          <!-- Renderizado dinámicamente desde invitation.json -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE 4: Ubicación & Código de Vestimenta (#F6EFE6)
+    ========================================================== -->
+    <section class="border-t border-ink/15 bg-champagne px-6 py-16 md:py-20">
+      <div class="mx-auto grid max-w-2xl gap-8 md:grid-cols-2">
+        <!-- Ficha Ubicación -->
+        <article class="flex flex-col justify-between border border-ink/20 p-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-burgundy">01 · LOCACIÓN</p>
+            <h3 id="venue-name" class="mt-2 font-serif text-2xl text-ink">
+              Terraza & Salón La Cava
+            </h3>
+            <p id="venue-address" class="mt-2 text-sm leading-relaxed text-ink/80">
+              Av. Las Américas esq. Calle Bolívar, Zona Centro
+            </p>
+          </div>
+          <a
+            id="venue-maps-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-between border-t border-ink/15 pt-3 text-xs font-medium uppercase tracking-[0.2em] text-burgundy transition hover:text-ink"
+          >
+            <span>Abrir en Google Maps</span>
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Ficha Dress Code -->
+        <article class="flex flex-col justify-between border border-ink/20 p-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-burgundy">02 · DRESS CODE</p>
+            <h3 id="dresscode-title" class="mt-2 font-serif text-2xl text-ink">
+              Cocktail Nocturno / Elegante
+            </h3>
+            <p id="dresscode-note" class="mt-2 text-sm leading-relaxed text-ink/80">
+              Sugerencia de paleta: tonos oscuros, borgoña, negro o destellos champagne.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2.5 border-t border-ink/15 pt-3">
+            <span class="h-3.5 w-3.5 rounded-full border border-ink/20 bg-ink" title="Negro tinta"></span>
+            <span class="h-3.5 w-3.5 rounded-full border border-ink/20 bg-burgundy" title="Borgoña"></span>
+            <span class="h-3.5 w-3.5 rounded-full border border-ink/20 bg-blush" title="Rosa empolvado"></span>
+            <span class="h-3.5 w-3.5 rounded-full border border-ink/20 bg-champagne" title="Champagne"></span>
+            <span class="ml-1 text-[10px] uppercase tracking-[0.18em] text-ink/60">Paleta sugerida</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE 5: Galería Editorial "Instantes" (#E8CFCB)
+    ========================================================== -->
+    <section class="border-t border-ink/15 bg-blush px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-2xl">
+        <div class="flex items-end justify-between border-b border-ink/15 pb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-burgundy">ARCHIVO VISUAL</p>
+            <h2 class="mt-1 font-serif text-3xl font-normal text-ink sm:text-4xl">Instantes</h2>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-ink/70">EDICIÓN 2026</span>
+        </div>
+
+        <div id="gallery-grid" class="mt-8 grid gap-6 sm:grid-cols-3">
+          <!-- Renderizado dinámicamente desde invitation.json -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BLOQUE 6: Confirmación (RSVP) & Cierre (#141112 Negro Tinta)
+  ========================================================== -->
+  <footer class="bg-ink px-6 py-16 text-champagne md:py-20">
+    <div class="mx-auto max-w-xl">
+      <div class="text-center">
+        <span class="text-sm text-blush">✦</span>
+        <p class="mt-2 text-[11px] uppercase tracking-[0.26em] text-blush">
+          CONFIRMACIÓN DE ASISTENCIA
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-normal text-champagne sm:text-4xl">
+          Acompáñame en este brindis
+        </h2>
+        <p id="rsvp-deadline" class="mt-3 text-xs tracking-wide text-champagne/75">
+          Por favor confirma tu asistencia antes del evento.
+        </p>
+      </div>
+
+      <form id="rsvp-form" class="mt-8 space-y-4 border border-champagne/20 p-6 sm:p-8">
+        <div>
+          <label for="guest-name" class="block text-[11px] uppercase tracking-[0.2em] text-blush">
+            Nombre y Apellido
+          </label>
+          <input
+            id="guest-name"
+            name="guestName"
+            type="text"
+            required
+            placeholder="Ej. Camila Rojas"
+            class="mt-1.5 w-full border-b border-champagne/30 bg-transparent py-2 text-sm text-champagne placeholder:text-champagne/35 focus:border-blush focus:outline-none"
+          />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="guest-attendance" class="block text-[11px] uppercase tracking-[0.2em] text-blush">
+              Asistencia
+            </label>
+            <select
+              id="guest-attendance"
+              name="attendance"
+              class="mt-1.5 w-full border-b border-champagne/30 bg-ink py-2 text-sm text-champagne focus:border-blush focus:outline-none"
+            >
+              <option value="Confirmo mi asistencia">Sí, asistiré con gusto</option>
+              <option value="No podré asistir">No podré asistir</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guest-count" class="block text-[11px] uppercase tracking-[0.2em] text-blush">
+              Cupos
+            </label>
+            <select
+              id="guest-count"
+              name="guests"
+              class="mt-1.5 w-full border-b border-champagne/30 bg-ink py-2 text-sm text-champagne focus:border-blush focus:outline-none"
+            >
+              <option value="1 persona">1 persona</option>
+              <option value="2 personas">2 personas</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-note" class="block text-[11px] uppercase tracking-[0.2em] text-blush">
+            Mensaje o canción sugerida (opcional)
+          </label>
+          <input
+            id="guest-note"
+            name="note"
+            type="text"
+            placeholder="Un deseo para la cumpleañera..."
+            class="mt-1.5 w-full border-b border-champagne/30 bg-transparent py-2 text-sm text-champagne placeholder:text-champagne/35 focus:border-blush focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="mt-4 w-full border border-champagne bg-champagne py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-ink transition hover:bg-blush hover:border-blush"
+        >
+          Confirmar por WhatsApp
+        </button>
+      </form>
+
+      <!-- Sello editorial de cierre -->
+      <div class="mt-12 border-t border-champagne/15 pt-8 text-center">
+        <p id="rsvp-closing" class="font-serif text-lg italic text-blush">
+          Tu presencia es el mejor detalle de esta edición.
+        </p>
+        <p class="mt-4 text-[10px] uppercase tracking-[0.28em] text-champagne/45">
+          IRIS INVITATION · EDICIÓN EDITORIAL
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

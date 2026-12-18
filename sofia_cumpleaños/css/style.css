@@ -1,0 +1,58 @@
+:root {
+  --color-champagne: #F6EFE6;
+  --color-blush: #E8CFCB;
+  --color-burgundy: #5E1924;
+  --color-ink: #141112;
+}
+
+/* Tratamiento fotográfico editorial sutil para unificar fotos de distintas clientas */
+.editorial-photo {
+  filter: contrast(1.03) saturate(0.95) sepia(0.06);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-frame:hover .editorial-photo,
+.gallery-card:hover .editorial-photo {
+  transform: scale(1.025);
+}
+
+/* Oculta el iframe de YouTube manteniendo el stream de audio funcional */
+.yt-hidden-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Animación sutil para el destello de audio activo */
+@keyframes pulseSpark {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.is-playing #music-spark {
+  animation: pulseSpark 1.8s ease-in-out infinite;
+}
+.reveal-block {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

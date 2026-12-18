@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mis 30 · Mateo — 19.12.2026</title>
+    <meta
+      name="description"
+      content="Mateo cumple 30. Te espero el sábado 19 de diciembre de 2026, desde las 19:00, en Quinta «El Mirador». Confirmá tu asistencia por WhatsApp."
+    />
+    <meta name="theme-color" content="#183022" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Open Graph / WhatsApp
+         Al publicar, agregar og:url y usar una URL absoluta para og:image. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mis 30 · Mateo" />
+    <meta
+      property="og:description"
+      content="Una noche de quinta, brindis y fogata. Sábado 19 de diciembre de 2026 · 19:00 hrs · Quinta «El Mirador»."
+    />
+    <meta property="og:image" content="assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mateo sosteniendo su torta de cumpleaños" />
+    <meta property="og:locale" content="es_BO" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183022'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='%23c8a252'%3E30%3C/text%3E%3C/svg%3E"
+    />
+
+    <link
+      rel="preload"
+      href="assets/fonts/playfair-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/img/portada-780.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script type="module" src="js/app.js"></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <main class="invitation">
+        <!-- ================= HERO ================= -->
+        <section class="hero" aria-labelledby="event-title">
+          <div class="hero__media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="
+                  assets/img/portada-390.webp 390w,
+                  assets/img/portada-780.webp 780w
+                "
+                sizes="(min-width: 390px) 390px, 100vw"
+              />
+              <img
+                src="assets/img/portada-780.jpg"
+                srcset="
+                  assets/img/portada-390.jpg 390w,
+                  assets/img/portada-780.jpg 780w
+                "
+                sizes="(min-width: 390px) 390px, 100vw"
+                alt="Mateo sonriendo mientras sostiene una torta de cumpleaños en la quinta."
+                width="390"
+                height="600"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <div class="hero__content">
+            <p class="kicker">
+              <span class="kicker__line" aria-hidden="true"></span>
+              <span>Celebración · 19.12.2026</span>
+              <span class="kicker__line" aria-hidden="true"></span>
+            </p>
+
+            <div
+              class="countdown"
+              role="timer"
+              aria-label="Cuenta regresiva para el cumpleaños de Mateo"
+            >
+              <div class="countdown__block">
+                <span class="countdown__value" data-countdown="days">00</span>
+                <span class="countdown__label">Días</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-countdown="hours">00</span>
+                <span class="countdown__label">Horas</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-countdown="minutes">00</span>
+                <span class="countdown__label">Min</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-countdown="seconds">00</span>
+                <span class="countdown__label">Seg</span>
+              </div>
+            </div>
+
+            <div class="hero__title">
+              <h1 id="event-title">Mis 30 - Mateo</h1>
+              <p class="hero__quote">
+                “Treinta años de historias, risas y lo que aún está por venir.”
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RSVP ================= -->
+        <section class="section section--rsvp" aria-labelledby="rsvp-title">
+          <article class="card">
+            <h2 class="card__title" id="rsvp-title">¡Llegaron los 30!</h2>
+            <p class="card__body">
+              Quiero celebrar esta nueva etapa rodeado de las personas que más
+              quiero en una noche relajada, buena comida y buenos momentos.
+            </p>
+          </article>
+
+          <div class="event-date">
+            <p class="event-date__when">
+              19 de diciembre de 2026 · 19:00 hrs
+            </p>
+            <p class="event-date__deadline">
+              Confirmar asistencia antes del viernes 11 de diciembre de 2026
+            </p>
+          </div>
+
+          <div class="actions">
+            <button
+              class="btn btn--primary btn--wide"
+              id="open-rsvp"
+              type="button"
+              aria-haspopup="dialog"
+            >
+              Confirmar por WhatsApp
+            </button>
+            <button
+              class="btn btn--secondary btn--wide"
+              id="open-calendar"
+              type="button"
+              aria-haspopup="dialog"
+            >
+              Agregar al calendario
+            </button>
+          </div>
+        </section>
+
+        <!-- ================= CRONOGRAMA ================= -->
+        <section class="section section--agenda" aria-labelledby="agenda-title">
+          <h2 class="section__title" id="agenda-title">Cronograma</h2>
+
+          <ol class="timeline">
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__content">
+                <span class="timeline__time">19:00</span>
+                <p class="timeline__text">Llegada y bienvenida con un trago</p>
+              </div>
+              <svg
+                class="timeline__icon"
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4h14l-7 8-7-8Z" />
+                <path d="M11 12v6" />
+                <path d="M8 19h6" />
+                <circle cx="14.5" cy="6" r="1" />
+              </svg>
+            </li>
+
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__content">
+                <span class="timeline__time">20:30</span>
+                <p class="timeline__text">Picoteo y cena informal</p>
+              </div>
+              <svg
+                class="timeline__icon"
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 3v6a2 2 0 0 0 4 0V3" />
+                <path d="M10 11v8" />
+                <path d="M16 3v16" />
+                <path d="M16 3c-2 1.6-2 5.4 0 7" />
+              </svg>
+            </li>
+
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__content">
+                <span class="timeline__time">22:00</span>
+                <p class="timeline__text">Brindis por los 30</p>
+              </div>
+              <svg
+                class="timeline__icon"
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h7l-.8 8.2a2.7 2.7 0 0 1-5.4 0L6 3Z" />
+                <path d="M9.5 15v3" />
+                <path d="M7 19h5" />
+                <path d="M15 6h3" />
+                <path d="M16.5 6v3.5" />
+              </svg>
+            </li>
+
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__content">
+                <span class="timeline__time">22:30</span>
+                <p class="timeline__text">Música, charla y fogata</p>
+              </div>
+              <svg
+                class="timeline__icon"
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11 3c1.7 3.3 4.4 5.3 4.4 8.3a4.4 4.4 0 0 1-8.8 0C6.6 8.3 9.3 6.3 11 3Z"
+                />
+                <path d="M4 19h14" />
+              </svg>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ================= UBICACIÓN ================= -->
+        <section
+          class="section section--location"
+          aria-labelledby="location-title"
+        >
+          <div class="location">
+            <p class="kicker kicker--left">
+              <span class="kicker__line" aria-hidden="true"></span>
+              <span>Ubicación</span>
+            </p>
+
+            <h2 class="location__title" id="location-title">
+              Quinta “El Mirador”
+            </h2>
+
+            <p class="location__body">
+              Camino hacia Quinta “El Mirador” (zona periurbana); al llegar al
+              desvío principal, seguir las señales del mapa y avisar al llegar
+              para abrir el portón.
+            </p>
+
+            <p class="location__coords">
+              <svg
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11 3a5.5 5.5 0 0 0-5.5 5.5c0 4 5.5 9.4 5.5 9.4s5.5-5.4 5.5-9.4A5.5 5.5 0 0 0 11 3Z"
+                />
+                <circle cx="11" cy="8.5" r="1.6" />
+              </svg>
+              <span>-21.5355, -64.7296</span>
+            </p>
+
+            <button
+              class="btn btn--gold btn--wide"
+              id="open-map"
+              type="button"
+              aria-haspopup="dialog"
+            >
+              Ver en Google Maps
+            </button>
+          </div>
+        </section>
+
+        <!-- ================= GALERÍA ================= -->
+        <section
+          class="section section--gallery"
+          aria-labelledby="gallery-title"
+        >
+          <h2 class="section__title" id="gallery-title">Galería</h2>
+
+          <div class="gallery">
+            <figure class="gallery__featured">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    assets/img/galeria-destacada-346.webp 346w,
+                    assets/img/galeria-destacada-692.webp 692w
+                  "
+                  sizes="(min-width: 390px) 346px, 90vw"
+                />
+                <img
+                  src="assets/img/galeria-destacada-346.jpg"
+                  srcset="
+                    assets/img/galeria-destacada-346.jpg 346w,
+                    assets/img/galeria-destacada-692.jpg 692w
+                  "
+                  sizes="(min-width: 390px) 346px, 90vw"
+                  alt="Mateo sosteniendo una caja de regalo durante la celebración."
+                  width="346"
+                  height="220"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
+
+            <div class="gallery__row">
+              <figure>
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      assets/img/galeria-2-168.webp 168w,
+                      assets/img/galeria-2-336.webp 336w
+                    "
+                    sizes="(min-width: 390px) 168px, 45vw"
+                  />
+                  <img
+                    src="assets/img/galeria-2-168.jpg"
+                    srcset="
+                      assets/img/galeria-2-168.jpg 168w,
+                      assets/img/galeria-2-336.jpg 336w
+                    "
+                    sizes="(min-width: 390px) 168px, 45vw"
+                    alt="Mateo y tres amigas con gorros de fiesta y regalos."
+                    width="168"
+                    height="210"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+
+              <figure>
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      assets/img/galeria-3-168.webp 168w,
+                      assets/img/galeria-3-336.webp 336w
+                    "
+                    sizes="(min-width: 390px) 168px, 45vw"
+                  />
+                  <img
+                    src="assets/img/galeria-3-168.jpg"
+                    srcset="
+                      assets/img/galeria-3-168.jpg 168w,
+                      assets/img/galeria-3-336.jpg 336w
+                    "
+                    sizes="(min-width: 390px) 168px, 45vw"
+                    alt="Tres invitados charlando y riendo junto a la mesa de comida."
+                    width="168"
+                    height="210"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            </div>
+          </div>
+
+          <div class="closing">
+            <span class="closing__line" aria-hidden="true"></span>
+            <p class="closing__phrase">Nos vemos para brindar por los 30.</p>
+            <p class="closing__sign">Con cariño, Mateo</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="scroll-fade" aria-hidden="true"></div>
+
+    <!-- ================= MODAL RSVP ================= -->
+    <dialog
+      class="modal"
+      id="modal-rsvp"
+      aria-labelledby="modal-rsvp-title"
+    >
+      <div class="modal__card">
+        <div class="modal__head">
+          <h2 class="modal__title" id="modal-rsvp-title">
+            Confirmá tu asistencia
+          </h2>
+          <button
+            class="modal__close"
+            type="button"
+            data-close
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="modal__sub">
+          Dejanos tu nombre y apellido para reservar tu lugar.
+        </p>
+
+        <form class="modal__form" id="rsvp-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="rsvp-first">Nombre</label>
+            <input
+              class="field__input"
+              id="rsvp-first"
+              name="nombre"
+              type="text"
+              placeholder="Ej.: Mateo"
+              autocomplete="given-name"
+              enterkeyhint="next"
+              required
+              aria-describedby="rsvp-first-error"
+            />
+            <p class="field__error" id="rsvp-first-error" hidden>
+              Ingresá tu nombre.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rsvp-last">Apellido</label>
+            <input
+              class="field__input"
+              id="rsvp-last"
+              name="apellido"
+              type="text"
+              placeholder="Ej.: Pérez"
+              autocomplete="family-name"
+              enterkeyhint="send"
+              required
+              aria-describedby="rsvp-last-error"
+            />
+            <p class="field__error" id="rsvp-last-error" hidden>
+              Ingresá tu apellido.
+            </p>
+          </div>
+
+          <button class="btn btn--primary btn--wide" type="submit">
+            Confirmar
+          </button>
+
+          <p class="modal__note">
+            Se abrirá WhatsApp con tu mensaje listo para enviar.
+          </p>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ================= MODAL MAPA ================= -->
+    <dialog class="modal" id="modal-map" aria-labelledby="modal-map-title">
+      <div class="modal__card">
+        <div class="modal__head">
+          <h2 class="modal__title" id="modal-map-title">Cómo llegar</h2>
+          <button
+            class="modal__close"
+            type="button"
+            data-close
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="map__place">Quinta “El Mirador”</p>
+
+        <div class="map">
+          <picture class="map__static" aria-hidden="true">
+            <source
+              type="image/webp"
+              srcset="assets/img/mapa-estatico-588.webp"
+            />
+            <img
+              src="assets/img/mapa-estatico-588.jpg"
+              alt=""
+              width="588"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+
+          <span class="map__pin" aria-hidden="true">
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M20 38s12-10.6 12-20A12 12 0 1 0 8 18c0 9.4 12 20 12 20Z"
+                fill="currentColor"
+              />
+              <circle cx="20" cy="17" r="4.6" fill="#FFFDF9" />
+            </svg>
+          </span>
+
+          <iframe
+            data-src="https://maps.google.com/maps?q=-21.5355,-64.7296&z=16&hl=es&output=embed"
+            title="Mapa de Quinta El Mirador, Tarija"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <p class="map__credit">© OpenStreetMap contributors</p>
+
+        <p class="map__address">
+          Camino hacia Quinta “El Mirador” (zona periurbana); al llegar al
+          desvío principal, seguir las señales del mapa y avisar al llegar para
+          abrir el portón.
+        </p>
+
+        <p class="map__coords">
+          <svg
+            viewBox="0 0 22 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M11 3a5.5 5.5 0 0 0-5.5 5.5c0 4 5.5 9.4 5.5 9.4s5.5-5.4 5.5-9.4A5.5 5.5 0 0 0 11 3Z"
+            />
+            <circle cx="11" cy="8.5" r="1.6" />
+          </svg>
+          <span>-21.5355, -64.7296</span>
+        </p>
+
+        <a
+          class="link-quiet"
+          href="https://maps.google.com/?q=-21.5355,-64.7296"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir en Google Maps
+        </a>
+
+        <button class="btn btn--secondary btn--wide" type="button" data-close>
+          Cerrar
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ================= MODAL CALENDARIO ================= -->
+    <dialog
+      class="modal"
+      id="modal-calendar"
+      aria-labelledby="modal-calendar-title"
+    >
+      <div class="modal__card">
+        <div class="modal__head">
+          <h2 class="modal__title" id="modal-calendar-title">
+            Agregar al calendario
+          </h2>
+          <button
+            class="modal__close"
+            type="button"
+            data-close
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </div>
+
+        <p class="modal__sub">
+          Sábado 19 de diciembre de 2026 · 19:00 a 01:00 hrs
+        </p>
+
+        <div class="modal__stack">
+          <a
+            class="btn btn--primary btn--wide"
+            id="google-calendar"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Calendar
+          </a>
+          <button
+            class="btn btn--secondary btn--wide"
+            id="download-ics"
+            type="button"
+          >
+            Descargar archivo .ics
+          </button>
+        </div>
+
+        <p class="modal__note">
+          El archivo .ics funciona con Apple Calendar, Outlook y la mayoría de
+          las apps de calendario.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>
