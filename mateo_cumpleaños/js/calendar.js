@@ -58,7 +58,7 @@ function buildIcsFile() {
     "END:STANDARD",
     "END:VTIMEZONE",
     "BEGIN:VEVENT",
-    "UID:mateo-30-20261219@mis30.demo",
+    "UID:mateo-30-20271218@mis30.demo",
     `DTSTAMP:${utcStamp()}`,
     `DTSTART;TZID=${EVENT.calendar.timezone}:${EVENT.calendar.startLocal}`,
     `DTEND;TZID=${EVENT.calendar.timezone}:${EVENT.calendar.endLocal}`,

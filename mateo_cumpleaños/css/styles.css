@@ -253,6 +253,7 @@ body.modal-open {
   font-size: var(--fs-34);
   font-weight: 600;
   line-height: var(--lh-tight);
+  text-align: center;
 }
 
 .hero__byline {

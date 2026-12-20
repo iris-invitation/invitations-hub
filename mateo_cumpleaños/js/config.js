@@ -13,8 +13,8 @@ const WHATSAPP_NUMBERS = {
 export const EVENT = {
   title: "Mis 30 - Mateo",
   greeting: "¡Llegaron los 30!",
-  start: "2026-12-19T19:00:00-04:00",
-  end: "2026-12-20T01:00:00-04:00",
+  start: "2027-12-18T19:00:00-04:00",
+  end: "2027-12-19T01:00:00-04:00",
   venue: "Quinta “El Mirador”",
   coordinates: "-21.5355, -64.7296",
   coords: { lat: -21.5355, lng: -64.7296 },
@@ -26,10 +26,10 @@ export const EVENT = {
   },
 
   calendar: {
-    startLocal: "20261219T190000",
-    endLocal: "20261220T010000",
-    startUtc: "20261219T230000Z",
-    endUtc: "20261220T050000Z",
+    startLocal: "20271218T190000",
+    endLocal: "20271219T010000",
+    startUtc: "20271218T230000Z",
+    endUtc: "20271219T050000Z",
     timezone: "America/La_Paz",
   },
 };
@@ -42,7 +42,7 @@ export const MAPS = {
 
 /** Mensaje que se envía por WhatsApp con nombre y apellido. */
 export function buildWhatsappMessage(firstName, lastName) {
-  return `¡Hola Mateo! Confirmo que voy a tus 30, soy ${firstName} ${lastName}. ¡Nos vemos el 19!`;
+  return `¡Hola Mateo! Confirmo que voy a tus 30, soy ${firstName} ${lastName}. ¡Nos vemos el 18!`;
 }
 
 /** URL de WhatsApp con el mensaje ya codificado. */
