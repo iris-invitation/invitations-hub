@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cumpleaños de Mateo · Mis 13 Años — 16.01.2027</title>
+    <meta name="description" content="Mateo celebra sus 13 años. Sábado 16 de enero de 2027, 16:00 hrs, Salón Galaxia. Confirma tu asistencia.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#020203">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cumpleaños de Mateo · Mis 13 Años">
+    <meta property="og:description" content="Sábado 16 de enero de 2027 · 16:00 hrs · Salón Galaxia. Confirma tu asistencia.">
+    <meta property="og:url" content="https://invitations-hub.irisinvitation100.workers.dev/mateo-twin-blades/">
+    <meta property="og:image" content="https://invitations-hub.irisinvitation100.workers.dev/mateo-twin-blades/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Invitación de cumpleaños de Mateo con sables de luz azul y rojo">
+    <meta property="og:locale" content="es_BO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cumpleaños de Mateo · Mis 13 Años">
+    <meta name="twitter:description" content="Sábado 16 de enero de 2027 · 16:00 hrs · Salón Galaxia. Confirma tu asistencia.">
+    <meta name="twitter:image" content="https://invitations-hub.irisinvitation100.workers.dev/mateo-twin-blades/assets/images/og-image.jpg">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23020203'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E">
+
+    <!-- Tipografías autoalojadas -->
+    <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Font Awesome local, Tailwind compilado (sin CDN) y estilos del proyecto -->
+    <link rel="stylesheet" href="assets/icons/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+    <!-- =========================================================
+         CANVAS 3D DEL PASILLO OSCURO CONTROLADO POR SCROLL
+    ========================================================== -->
+    <canvas id="corridor-canvas"></canvas>
+
+    <!-- =========================================================
+         COMPUERTA DE ENTRADA (BLAST DOORS)
+    ========================================================== -->
+    <div id="access-gate" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+        <!-- Puerta izquierda -->
+        <div class="door-panel door-left absolute inset-y-0 left-0 w-1/2 bg-[#050507] border-r border-white/15 flex items-center justify-end">
+            <div class="w-px h-2/3 bg-gradient-to-b from-transparent via-white/20 to-transparent mr-10"></div>
+        </div>
+        <!-- Puerta derecha -->
+        <div class="door-panel door-right absolute inset-y-0 right-0 w-1/2 bg-[#050507] border-l border-white/15 flex items-center justify-start">
+            <div class="w-px h-2/3 bg-gradient-to-b from-transparent via-white/20 to-transparent ml-10"></div>
+        </div>
+
+        <!-- Control central -->
+        <div id="gate-center" class="relative z-10 flex flex-col items-center text-center px-6 max-w-md w-full">
+            <!-- Emblema minimalista -->
+            <div class="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center mb-7 bg-black/50">
+                <div class="w-3 h-3 rounded-full bg-white/80"></div>
+            </div>
+
+            <p id="gate-subtitle" class="font-display text-[11px] tracking-[0.38em] text-neutral-400 uppercase mb-3">
+                Estás Invitado
+            </p>
+            <h1 id="gate-title" class="font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-white uppercase mb-10">
+                Cumpleaños de Mateo
+            </h1>
+
+            <button id="open-gate-btn" type="button"
+                class="px-9 py-4 border border-white/30 bg-black/60 text-white font-display text-xs tracking-[0.26em] uppercase hover:border-white/70 hover:bg-white/10 transition-colors cursor-pointer">
+                Abrir Invitación
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INDICADOR SUTIL DE PROGRESO DE SCROLL (LATERAL DERECHO)
+    ========================================================== -->
+    <div id="scroll-indicator" class="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col items-center gap-3 pointer-events-none">
+        <span id="stage-label" class="font-display text-[9px] tracking-[0.25em] text-neutral-400 uppercase [writing-mode:vertical-rl] rotate-180">
+            Inicio
+        </span>
+        <div class="w-[2px] h-28 bg-white/10 relative rounded-full overflow-hidden">
+            <div id="scroll-progress-bar" class="w-full bg-white transition-all duration-75" style="height: 0%"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL (ESPACIOSO, FLOTANDO SOBRE EL PASILLO)
+    ========================================================== -->
+    <main class="relative z-10 w-full">
+
+        <!-- 1. HERO (0% - 22% scroll: Pasillo oscuro en penumbra) -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-24">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <h2 id="display-name" class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.12em] text-white uppercase pt-2">
+                    Mateo
+                </h2>
+
+                <p id="display-age" class="font-display text-xs sm:text-sm tracking-[0.28em] text-neutral-300 uppercase">
+                    Mis 13 Años
+                </p>
+
+                <p id="hero-message" class="text-sm sm:text-base text-neutral-300 font-light tracking-wide max-w-md mx-auto leading-relaxed">
+                    Te espero para celebrar mi cumpleaños juntos.
+                </p>
+            </div>
+
+            <div class="mt-20 flex flex-col items-center gap-3 text-neutral-400">
+                <span id="scroll-hint" class="font-display text-[10px] tracking-[0.28em] uppercase">
+                    Desliza hacia abajo
+                </span>
+                <i class="fa-solid fa-chevron-down text-xs animate-float-down"></i>
+            </div>
+        </section>
+
+        <!-- ESPACIO NARRATIVO 1: Activación del Sable Azul (totalmente despejado) -->
+        <section class="narrative-space narrative-space--one min-h-[115vh] pointer-events-none" aria-hidden="true"></section>
+
+        <!-- 2. CUENTA REGRESIVA (Limpia y espaciosa) -->
+        <section class="min-h-[75vh] flex flex-col items-center justify-center px-6 py-24">
+            <div class="max-w-3xl w-full mx-auto text-center space-y-12">
+                <div class="space-y-3">
+                    <h3 class="section-title font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-white uppercase">
+                        Faltan
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="obsidian-panel rounded-lg py-7 px-4">
+                        <span id="cd-days" class="font-display text-3xl sm:text-5xl font-semibold text-white block">00</span>
+                        <span class="countdown-unit text-[11px] tracking-[0.25em] text-neutral-400 uppercase mt-3 block">Días</span>
+                    </div>
+                    <div class="obsidian-panel rounded-lg py-7 px-4">
+                        <span id="cd-hours" class="font-display text-3xl sm:text-5xl font-semibold text-white block">00</span>
+                        <span class="countdown-unit text-[11px] tracking-[0.25em] text-neutral-400 uppercase mt-3 block">Horas</span>
+                    </div>
+                    <div class="obsidian-panel rounded-lg py-7 px-4">
+                        <span id="cd-mins" class="font-display text-3xl sm:text-5xl font-semibold text-white block">00</span>
+                        <span class="countdown-unit text-[11px] tracking-[0.25em] text-neutral-400 uppercase mt-3 block">Minutos</span>
+                    </div>
+                    <div class="obsidian-panel rounded-lg py-7 px-4">
+                        <span id="cd-secs" class="font-display text-3xl sm:text-5xl font-semibold text-white block">00</span>
+                        <span class="countdown-unit text-[11px] tracking-[0.25em] text-neutral-400 uppercase mt-3 block">Segundos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DETALLES DEL EVENTO -->
+        <section class="min-h-[85vh] flex flex-col items-center justify-center px-6 py-24">
+            <div class="max-w-3xl w-full mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <h3 class="section-title font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-white uppercase">
+                        Detalles del Evento
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Fecha -->
+                    <div class="obsidian-panel rounded-lg p-8 space-y-3">
+                        <p class="detail-label font-display text-[10px] tracking-[0.28em] text-neutral-400 uppercase flex items-center gap-2">
+                            <i class="fa-regular fa-calendar text-neutral-400 text-xs"></i>
+                            Fecha
+                        </p>
+                        <p id="display-date" class="text-xl font-medium text-white">Sábado, 16 de Enero</p>
+                    </div>
+                    <!-- Hora -->
+                    <div class="obsidian-panel rounded-lg p-8 space-y-3">
+                        <p class="detail-label font-display text-[10px] tracking-[0.28em] text-neutral-400 uppercase flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-neutral-400 text-xs"></i>
+                            Hora
+                        </p>
+                        <p id="display-time" class="text-xl font-medium text-white">16:00 hrs</p>
+                    </div>
+                    <!-- Ubicación -->
+                    <div id="location-card" class="obsidian-panel rounded-lg p-8 md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                        <div class="space-y-3">
+                            <p class="detail-label font-display text-[10px] tracking-[0.28em] text-neutral-400 uppercase flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-neutral-400 text-xs"></i>
+                                Ubicación
+                            </p>
+                            <p id="display-location" class="text-xl font-medium text-white">Salón Galaxia</p>
+                            <p id="display-address" class="text-sm text-neutral-300 font-light">Av. Principal #123, Zona Central</p>
+                        </div>
+                        <a id="map-link" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Galaxia,+Av.+Principal+123" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md border border-white/25 bg-white/5 text-white font-display text-[10px] tracking-[0.22em] uppercase hover:bg-white/15 hover:border-white/55 transition-colors shrink-0">
+                            <i class="fa-solid fa-map-location-dot text-xs"></i>
+                            Ver ubicación
+                        </a>
+                    </div>
+                    <!-- Código de Vestimenta -->
+                    <div class="dresscode-card obsidian-panel rounded-lg p-8 space-y-3 md:col-span-2">
+                        <p class="detail-label font-display text-[10px] tracking-[0.28em] text-neutral-400 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-shirt text-neutral-400 text-xs"></i>
+                            Código de Vestimenta
+                        </p>
+                        <p id="display-dresscode" class="text-base text-neutral-200 font-light leading-relaxed">
+                            Negro, azul o rojo. Trae actitud para celebrar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESPACIO NARRATIVO 2: Activación del Sable Rojo de frente (totalmente despejado) -->
+        <section class="narrative-space narrative-space--two min-h-[125vh] pointer-events-none" aria-hidden="true"></section>
+
+        <!-- 4. CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 py-28">
+            <div class="max-w-xl w-full mx-auto">
+                <div id="rsvp-card" class="obsidian-panel rounded-xl p-8 sm:p-12 space-y-8">
+                    <div class="text-center space-y-3">
+                        <h3 class="section-title font-display text-2xl sm:text-3xl font-semibold tracking-[0.12em] text-white uppercase">
+                            Confirmar Asistencia
+                        </h3>
+                        <p class="text-sm text-neutral-300 font-light">
+                            Por favor, confirma tu asistencia para poder organizarnos mejor.
+                        </p>
+                    </div>
+
+                    <form id="rsvp-form" class="space-y-6">
+                        <div class="space-y-2">
+                            <label for="rsvp-name" class="field-label block font-display text-[10px] tracking-[0.25em] text-neutral-400 uppercase">
+                                Nombre completo
+                            </label>
+                            <input type="text" id="rsvp-name" required placeholder="Ej. Lucas Martínez"
+                                class="w-full px-4 py-3.5 rounded-md text-sm clean-input placeholder-neutral-500">
+                        </div>
+
+                        <div class="space-y-2">
+                            <span class="field-label block font-display text-[10px] tracking-[0.25em] text-neutral-400 uppercase">
+                                Asistencia
+                            </span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="yes" class="peer sr-only" checked>
+                                    <div class="py-3.5 px-4 text-center rounded-md border border-white/15 bg-black/50 text-neutral-300 text-xs sm:text-sm peer-checked:border-white/70 peer-checked:bg-white/10 peer-checked:text-white transition-colors">
+                                        Sí asistiré
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" class="peer sr-only">
+                                    <div class="py-3.5 px-4 text-center rounded-md border border-white/15 bg-black/50 text-neutral-300 text-xs sm:text-sm peer-checked:border-white/70 peer-checked:bg-white/10 peer-checked:text-white transition-colors">
+                                        No podré ir
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="rsvp-guests" class="field-label block font-display text-[10px] tracking-[0.25em] text-neutral-400 uppercase">
+                                Número de invitados
+                            </label>
+                            <select id="rsvp-guests" class="w-full px-4 py-3.5 rounded-md text-sm clean-input">
+                                <option value="1">1 persona</option>
+                                <option value="2">2 personas</option>
+                                <option value="3">3 personas</option>
+                                <option value="4">4 personas</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="rsvp-message" class="field-label block font-display text-[10px] tracking-[0.25em] text-neutral-400 uppercase">
+                                Mensaje opcional
+                            </label>
+                            <textarea id="rsvp-message" rows="3" placeholder="Deja un saludo para el cumpleañero..."
+                                class="w-full px-4 py-3.5 rounded-md text-sm clean-input placeholder-neutral-500 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 rounded-md border border-white/35 bg-white/10 text-white font-display text-xs tracking-[0.24em] uppercase hover:bg-white/20 hover:border-white/70 transition-colors cursor-pointer">
+                            Enviar Confirmación
+                        </button>
+                    </form>
+
+                    <!-- Estado de éxito -->
+                    <div id="rsvp-success" class="hidden text-center py-8 space-y-4">
+                        <div class="w-14 h-14 rounded-full border border-white/40 flex items-center justify-center mx-auto bg-white/5">
+                            <i class="fa-solid fa-check text-white text-lg"></i>
+                        </div>
+                        <h4 class="font-display text-lg tracking-[0.14em] text-white uppercase">
+                            Confirmación Recibida
+                        </h4>
+                        <p id="rsvp-success-msg" class="text-sm text-neutral-300 font-light max-w-sm mx-auto leading-relaxed"></p>
+                        <button id="rsvp-reset" type="button" class="mt-4 font-display text-[10px] tracking-[0.24em] uppercase text-neutral-400 hover:text-white transition-colors cursor-pointer">
+                            Registrar otra respuesta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ESPACIO FINAL LIMPIO PARA ADMIRAR LA ESCENA COMPLETA -->
+        <section class="min-h-screen pointer-events-none" aria-hidden="true"></section>
+
+    </main>
+
+    <!-- =========================================================
+         JAVASCRIPT: PASILLO 3D SCROLL, SABLES, CUENTA REGRESIVA
+    ========================================================== -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

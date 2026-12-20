@@ -1,0 +1,18 @@
+{
+  "gateSubtitle": "Estás Invitado",
+  "gateTitle": "Cumpleaños de Mateo",
+  "gateButton": "Abrir Invitación",
+  "name": "Mateo",
+  "ageLabel": "Mis 13 Años",
+  "heroMessage": "Te espero para celebrar mi cumpleaños juntos.",
+  "dateDisplay": "Sábado, 16 de Enero",
+  "targetDateISO": "2027-01-16T16:00:00",
+  "time": "16:00 hrs",
+  "location": "Salón Galaxia",
+  "address": "Av. Principal #123, Zona Central",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Galaxia,+Av.+Principal+123",
+  "dresscode": "Negro, azul o rojo. Trae actitud para celebrar.",
+  "whatsappNumber": "59170000000",
+  "audioPath": "assets/audio/theme.mp3",
+  "musicEnabled": false
+}

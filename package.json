@@ -3,8 +3,9 @@
   "private": true,
   "description": "Invitaciones digitales de Iris Invitation (sitio estático para Cloudflare Workers)",
   "scripts": {
-    "build": "npm run build:css",
-    "build:css": "tailwindcss -c tailwind.config.js -i ./tailwind.input.css -o ./sofia-cumpleanos/css/tailwind.css --minify"
+    "build": "npm run build:css && npm run build:css:twin",
+    "build:css": "tailwindcss -c tailwind.config.js -i ./tailwind.input.css -o ./sofia-cumpleanos/css/tailwind.css --minify",
+    "build:css:twin": "tailwindcss -c tailwind.twin.config.js -i ./tailwind.input.css -o ./mateo-twin-blades/css/tailwind.css --minify"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

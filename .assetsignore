@@ -18,7 +18,9 @@ README.md
 package.json
 package-lock.json
 tailwind.config.js
+tailwind.twin.config.js
 tailwind.input.css
+**/.gitkeep
 
 # Originales sin optimizar (fuera del deploy)
 sofia-cumpleanos/_source

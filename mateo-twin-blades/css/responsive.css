@@ -1,0 +1,263 @@
+/* =========================================================
+   AJUSTES RESPONSIVE (TABLET Y MÓVIL)
+========================================================= */
+
+@media (max-width: 768px) {
+    /* Tipografía del Hero */
+    #display-name {
+        font-size: clamp(2.25rem, 11vw, 3.25rem);
+        line-height: 1.05;
+        letter-spacing: 0.1em;
+    }
+
+    #display-age {
+        font-size: 0.75rem;
+        letter-spacing: 0.24em;
+    }
+
+    #hero-message {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        padding-inline: 0.25rem;
+    }
+
+    /* Tipografía de la Cuenta Regresiva */
+    #cd-days,
+    #cd-hours,
+    #cd-mins,
+    #cd-secs {
+        font-size: clamp(2rem, 9vw, 2.75rem);
+        line-height: 1;
+    }
+
+    /* Padding interno de los paneles */
+    main .obsidian-panel {
+        padding: 1.5rem;
+    }
+
+    main .obsidian-panel.rounded-xl {
+        padding: 1.75rem;
+    }
+
+    /* Código de Vestimenta: más aire inferior */
+    main .obsidian-panel.dresscode-card {
+        padding: 1.5rem 1.5rem 2rem;
+    }
+
+    /* Ubicación + botón Ver ubicación en columna */
+    #location-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.65rem;
+    }
+
+    #location-card > div {
+        width: 100%;
+    }
+
+    #map-link {
+        width: 100%;
+        align-self: stretch;
+        margin-top: 0.15rem;
+    }
+
+    /* Indicador lateral de scroll en tablet */
+    #scroll-indicator {
+        display: flex;
+        right: 0.6rem;
+        gap: 0.5rem;
+    }
+
+    #scroll-indicator > div {
+        height: 5.5rem;
+    }
+
+    #stage-label {
+        font-size: 8px;
+        letter-spacing: 0.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Tipografía del Hero */
+    #display-name {
+        font-size: 2rem;
+        letter-spacing: 0.08em;
+        padding-top: 0.25rem;
+    }
+
+    #display-age {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+    }
+
+    #hero-message {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    /* Tipografía de la Cuenta Regresiva */
+    #cd-days,
+    #cd-hours,
+    #cd-mins,
+    #cd-secs {
+        font-size: 2rem;
+    }
+
+    /* Padding interno de los paneles */
+    main .obsidian-panel {
+        padding: 1.15rem;
+    }
+
+    main .obsidian-panel.rounded-xl {
+        padding: 1.25rem;
+    }
+
+    main .obsidian-panel.rounded-lg.py-7 {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+        padding-inline: 0.75rem;
+    }
+
+    /* Código de Vestimenta: más aire inferior */
+    main .obsidian-panel.dresscode-card {
+        padding: 1.15rem 1.15rem 1.65rem;
+    }
+
+    /* Ubicación + botón Ver ubicación en columna */
+    #location-card {
+        gap: 1.4rem;
+    }
+
+    #map-link {
+        padding: 0.8rem 1rem;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+    }
+}
+
+/* =========================================================
+   MÓVIL PEQUEÑO (<= 640px)
+========================================================= */
+@media (max-width: 640px) {
+    /* 1. Tracking más compacto para títulos y encabezados Orbitron */
+    main .section-title {
+        font-size: clamp(1.2rem, 5.5vw, 1.45rem);
+        line-height: 1.25;
+        letter-spacing: 0.05em;
+    }
+
+    #display-name {
+        letter-spacing: 0.06em;
+    }
+
+    #display-age {
+        letter-spacing: 0.18em;
+    }
+
+    #gate-subtitle {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+    }
+
+    #gate-title {
+        letter-spacing: 0.07em;
+    }
+
+    #open-gate-btn {
+        letter-spacing: 0.16em;
+    }
+
+    #scroll-hint {
+        letter-spacing: 0.18em;
+    }
+
+    main .countdown-unit {
+        letter-spacing: 0.16em;
+    }
+
+    main .detail-label {
+        letter-spacing: 0.16em;
+    }
+
+    #map-link {
+        letter-spacing: 0.12em;
+    }
+
+    #rsvp-card .field-label {
+        letter-spacing: 0.12em;
+    }
+
+    #rsvp-form button[type="submit"] {
+        letter-spacing: 0.12em;
+    }
+
+    #rsvp-card h4 {
+        letter-spacing: 0.08em;
+    }
+
+    #rsvp-reset {
+        letter-spacing: 0.12em;
+    }
+
+    /* 2. Ritmo de scroll más ágil en móvil (mismos tramos narrativos) */
+    main .narrative-space--one {
+        min-height: 78vh;
+    }
+
+    main .narrative-space--two {
+        min-height: 90vh;
+    }
+
+    /* 5. Formulario RSVP más compacto en móvil */
+    #rsvp-card {
+        padding: 1.25rem;
+    }
+
+    #rsvp-card > * + * {
+        margin-top: 1.15rem;
+    }
+
+    #rsvp-card > .text-center > * + * {
+        margin-top: 0.4rem;
+    }
+
+    #rsvp-form > * + * {
+        margin-top: 0.8rem;
+    }
+
+    #rsvp-form .space-y-2 > * + * {
+        margin-top: 0.3rem;
+    }
+
+    #rsvp-form input[type="text"],
+    #rsvp-form select,
+    #rsvp-form textarea {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+    }
+
+    #rsvp-form label.cursor-pointer > div {
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+
+    #rsvp-form button[type="submit"] {
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+    }
+
+    #rsvp-success {
+        padding-top: 1.1rem;
+        padding-bottom: 1.1rem;
+    }
+
+    #rsvp-success > * + * {
+        margin-top: 0.75rem;
+    }
+
+    /* 6. Indicador lateral oculto en móvil */
+    #scroll-indicator {
+        display: none;
+    }
+}
