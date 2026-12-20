@@ -6,11 +6,10 @@ mobile-first (diseño base de 390 px), sin frameworks ni paso de build.
 ## Cómo verla
 
 ```bash
-cd implementacion
 python3 -m http.server 4173
 ```
 
-Abrí `http://localhost:4173` en el navegador. Se recomienda probar en modo
+Abrí `http://localhost:4173/mateo-cumpleanos/` en el navegador. Se recomienda probar en modo
 dispositivo (390 × 844) y también en un celular real.
 
 > El proyecto usa módulos ES (`<script type="module">`), por eso necesita
@@ -20,7 +19,7 @@ dispositivo (390 × 844) y también en un celular real.
 ## Estructura
 
 ```text
-implementacion/
+mateo-cumpleanos/
 ├─ index.html
 ├─ assets/
 │  ├─ fonts/        Inter + Playfair Display (woff2, self-hosted)
@@ -82,10 +81,10 @@ sigue activo después de esa fecha, tal como se pidió.
 
 ### Open Graph
 
-`index.html` ya incluye título, descripción e imagen para compartir por WhatsApp
-(`assets/img/og-image.jpg`, 1200 × 630). Al publicar el sitio, conviene agregar
-la URL absoluta en `og:url` y en `og:image`, porque WhatsApp necesita URLs
-completas para generar la tarjeta de vista previa.
+`index.html` incluye título, descripción e imagen para compartir por WhatsApp
+(`assets/img/og-image.jpg`, 1200 × 630), con `og:url` y `og:image` absolutas
+apuntando a `https://invitations-hub.irisinvitation100.workers.dev/mateo-cumpleanos/`.
+WhatsApp necesita URLs completas para generar la tarjeta de vista previa.
 
 ## Decisiones de esta primera entrega
 
@@ -104,10 +103,11 @@ completas para generar la tarjeta de vista previa.
 
 ## Notas para la publicación
 
-1. **Fotos originales**: las cuatro fotos de 4000 × 6000 en la raíz de
-   `implementacion/` son las fuentes; la página usa solo las versiones
-   optimizadas de `assets/img/`. Se pueden excluir del deploy o mover a una
-   carpeta `_source/` para no subir ~12 MB innecesarios.
+La invitación se publica en `/mateo-cumpleanos/` dentro del hub
+(`https://invitations-hub.irisinvitation100.workers.dev/mateo-cumpleanos/`).
+
+1. **Fotos originales**: la página usa solo las versiones optimizadas de
+   `assets/img/` (JPG como fallback y WebP para navegadores modernos).
 2. **Mapa**: el iframe de Google Maps requiere internet. El mapa estático de
    respaldo es de OpenStreetMap (crédito incluido en el modal). En producción,
    si se quiere evitar la dependencia de Google, se puede reemplazar por un

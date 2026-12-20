@@ -1,116 +1,132 @@
+# Iris Invitations Hub
 
-# Iris Invitations
+Repositorio centralizado para el alojamiento y publicación de invitaciones
+digitales de Iris Invitation.
 
-Repositorio centralizado para el alojamiento y publicación
-de invitaciones digitales de Iris Invitation.
+Sitio estático publicado en Cloudflare Workers (Static Assets):
 
-## Descripción
+**https://invitations-hub.irisinvitation100.workers.dev/**
 
-Este proyecto utiliza Cloudflare Pages para alojar múltiples
-invitaciones digitales dentro de un único proyecto.
+## Invitaciones publicadas
 
-Cada invitación dispone de una URL independiente y sus propios
-recursos, como imágenes, música, estilos y scripts.
+| Invitación | URL |
+| --- | --- |
+| Mis 30 · Mateo | `/mateo-cumpleanos/` |
+| El Brindis del Año · Valeria (Sofia) | `/sofia-cumpleanos/` |
+
+Las URLs antiguas con «ñ» (`/mateo_cumpleaños/`, `/sofia_cumpleaños/`) se
+redirigen con 301 a las nuevas desde `_redirects`.
 
 ## Tecnologías
 
 - HTML5
-- CSS3 / Tailwind CSS
-- JavaScript
-- Cloudflare Pages
-- Git y GitHub
+- CSS3
+- Tailwind CSS 3 (precompilado, **sin CDN**)
+- JavaScript (módulos ES nativos, sin frameworks)
+- Cloudflare Workers · Static Assets
 
 ## Estructura del proyecto
 
 ```text
-iris-invitations/
-│
-├── index.html
+invitations-hub/
+├── index.html                 Portada de Iris Invitation
 ├── 404.html
+├── _headers                   Cabeceras HTTP y caché (Cloudflare)
+├── _redirects                 Redirecciones de URLs antiguas
+├── .assetsignore              Archivos que no se suben al deploy
+├── package.json               Script para recompilar Tailwind
+├── tailwind.config.js
+├── tailwind.input.css
 │
-├── assets/
+├── mateo-cumpleanos/
+│   ├── index.html
+│   ├── README.md
+│   ├── assets/
+│   │   ├── fonts/             Inter + Playfair Display (woff2)
+│   │   └── img/               Portada, galería, OG image y mapa (webp + jpg)
 │   ├── css/
-│   ├── js/
-│   ├── images/
-│   ├── fonts/
-│   └── icons/
+│   │   ├── tokens.css
+│   │   └── styles.css
+│   └── js/                    config, countdown, modals, calendar, scroll-effects, app
 │
-├── invitaciones/
-│   ├── boda-ana-luis/
-│   │   ├── index.html
-│   │   ├── styles.css
-│   │   ├── script.js
-│   │   ├── images/
-│   │   └── music/
-│   │
-│   ├── cumpleanos-maria/
-│   │   ├── index.html
-│   │   ├── styles.css
-│   │   ├── script.js
-│   │   └── images/
-│   │
-│   └── graduacion-jose/
-│       └── ...
-│
-└── README.md
+└── sofia-cumpleanos/
+    ├── index.html
+    ├── assets/
+    │   ├── fonts/             Bodoni Moda + Plus Jakarta Sans (woff2, subset latin)
+    │   └── images/            Hero, galería y og-image (webp + jpg responsive)
+    ├── css/
+    │   ├── fonts.css          @font-face autoalojado
+    │   ├── tailwind.css       Generado por `npm run build:css`
+    │   ├── style.css
+    │   └── responsive.css
+    ├── data/invitation.json   Contenido del evento
+    ├── js/                    main + módulos countdown, music, whatsapp
+    └── _source/               Originales sin optimizar (excluidos del deploy)
 ```
 
-> Nota: la carpeta `invitaciones/` representa la organización
-> del código fuente. Durante la publicación, las invitaciones
-> deben copiarse o generarse en la raíz del directorio de salida
-> para obtener URLs como `/boda-ana-luis/`.
+## Compilar Tailwind (solo si se editan clases de Sofia)
 
-## URLs
+El CSS de `sofia-cumpleanos/css/tailwind.css` ya está compilado y minificado.
+Si se agregan o cambian clases de Tailwind en `sofia-cumpleanos/index.html`
+o en `sofia-cumpleanos/js/**`, hay que regenerarlo:
 
-Cada invitación tendrá una dirección independiente.
+```bash
+npm install
+npm run build:css
+```
 
-Ejemplos:
-
-- `/boda-ana-luis/`
-- `/cumpleanos-maria/`
-- `/graduacion-jose/`
-
-## Recursos compartidos
-
-La carpeta `assets/` almacena recursos reutilizables:
-
-- Tipografías.
-- Iconos.
-- Imágenes generales.
-- Estilos compartidos.
-- Funciones JavaScript comunes.
-
-## Recursos individuales
-
-Cada invitación mantiene sus propios recursos:
-
-- Fotografías.
-- Música.
-- Estilos personalizados.
-- Scripts específicos.
-- Contenido del evento.
+`tailwind.config.js` escanea el HTML y los JS (incluye las clases que se
+inyectan dinámicamente desde `js/main.js`).
 
 ## Publicación
 
-El proyecto se despliega mediante Cloudflare Pages
-con integración a un repositorio de GitHub.
+El proyecto se despliega en Cloudflare Workers con Static Assets usando el
+directorio raíz del repositorio.
 
-Cada actualización enviada al repositorio puede generar
-una nueva publicación.
+- No hace falta build para publicar: el CSS ya está compilado en el repo.
+- Cloudflare comprime (Brotli) y cachea los assets automáticamente.
+- `_headers` define cabeceras de seguridad y caché:
+  - Tipografías: 1 año `immutable`.
+  - Imágenes: 7 días + `stale-while-revalidate`.
+  - CSS/JS: revalidación con ETag (los cambios se ven al instante).
+  - `X-Robots-Tag: noindex, nofollow` en todo el sitio.
+- `_redirects` mantiene vivas las URLs antiguas con «ñ».
+- `.assetsignore` evita subir `.git`, `README.md`, `node_modules`, el tooling
+  y `sofia-cumpleanos/_source/`.
+
+> Si el deploy sube una subcarpeta (por ejemplo `dist/`), mover `_headers`,
+> `_redirects` y `.assetsignore` a esa carpeta.
+
+## Optimizaciones aplicadas
+
+- **Sofia**: se eliminó Tailwind Play CDN (~400 KB de JS y generación de CSS
+  en el navegador) por un CSS compilado de ~14 KB.
+- **Sofia**: Google Fonts reemplazado por 3 `.woff2` autoalojados (subset
+  latin, ~127 KB en total) con `preload`.
+- **Imágenes**: versiones WebP + JPG responsive (`srcset`/`sizes`), con
+  `width`/`height` para evitar layout shift. Originales de Sofia movidos a
+  `_source/` y fuera del deploy.
+- **LCP**: se precarga la portada correcta según el viewport
+  (`imagesrcset`/`imagesizes`), sin descargar tamaños de más.
+- **Open Graph**: `og:url`, `og:image` absolutas al dominio de producción,
+  `twitter:card` y descripciones en ambas invitaciones. Sofia ahora tiene
+  `og-image.jpg` 1200 × 630.
+- **Privacidad**: `noindex, nofollow` en las invitaciones y en la portada.
+
+## Datos pendientes antes de difundir
+
+- **Mateo** (`mateo-cumpleanos/js/config.js`): sigue activo el número de
+  WhatsApp de pruebas `+591 74535528`. El número real está guardado en
+  `WHATSAPP_NUMBERS.real`.
+- **Sofia** (`sofia-cumpleanos/data/invitation.json`): el campo
+  `rsvp.whatsappPhone` tiene el placeholder `59170000000`. Reemplazar por el
+  número real antes de compartir.
+- Si cambia el dominio de publicación, actualizar `og:url`, `og:image` y
+  `twitter:image` en ambos `index.html` y las URLs de este README.
 
 ## Convenciones
 
-- Utilizar nombres de carpetas en minúsculas.
-- Separar palabras con guiones.
-- Evitar espacios y caracteres especiales.
-- Mantener identificadores únicos para cada invitación.
-- No duplicar recursos compartidos innecesariamente.
-- Optimizar imágenes y archivos multimedia.
-
-## Estado del proyecto
-
-En desarrollo.
-
----
-
-**Iris Invitation**
+- Nombres de carpetas y archivos en minúsculas, sin espacios ni caracteres
+  especiales (usar guiones; evitar «ñ» y tildes).
+- Optimizar imágenes y multimedia antes de commitear.
+- Los originales pesados van en `_source/` y se excluyen del deploy.

@@ -1,0 +1,12 @@
+{
+  "name": "iris-invitations-hub",
+  "private": true,
+  "description": "Invitaciones digitales de Iris Invitation (sitio estático para Cloudflare Workers)",
+  "scripts": {
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -c tailwind.config.js -i ./tailwind.input.css -o ./sofia-cumpleanos/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

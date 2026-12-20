@@ -1,0 +1,10 @@
+# Redirecciones desde las URLs antiguas con "ñ" (carpetas renombradas)
+/mateo_cumpleaños /mateo-cumpleanos/ 301
+/mateo_cumpleaños/* /mateo-cumpleanos/:splat 301
+/mateo_cumplea%C3%B1os /mateo-cumpleanos/ 301
+/mateo_cumplea%C3%B1os/* /mateo-cumpleanos/:splat 301
+
+/sofia_cumpleaños /sofia-cumpleanos/ 301
+/sofia_cumpleaños/* /sofia-cumpleanos/:splat 301
+/sofia_cumplea%C3%B1os /sofia-cumpleanos/ 301
+/sofia_cumplea%C3%B1os/* /sofia-cumpleanos/:splat 301

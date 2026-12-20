@@ -6,9 +6,7 @@
   "honoree": {
     "firstName": "Valeria",
     "lastName": "Mendoza",
-    "age": "30",
-    "heroPhoto": "assets/images/hero-portrait.jpeg",
-    "heroPhotoAlt": "Retrato editorial de Valeria Mendoza"
+    "age": "30"
   },
   "manifesto": {
     "eyebrow": "APERTURA DE LA NOCHE",
@@ -56,17 +54,32 @@
   },
   "gallery": [
     {
-      "src": "assets/images/gallery-01.jpeg",
+      "webp": "assets/images/gallery-01-400.webp 400w, assets/images/gallery-01-736.webp 736w",
+      "jpg": "assets/images/gallery-01-400.jpg 400w, assets/images/gallery-01-736.jpg 736w",
+      "fallback": "assets/images/gallery-01-400.jpg",
+      "sizes": "(min-width: 640px) 208px, calc(100vw - 48px)",
+      "width": 736,
+      "height": 1104,
       "alt": "Brindis nocturno",
       "caption": "01 / EL BRINDIS"
     },
     {
-      "src": "assets/images/gallery-02.jpeg",
+      "webp": "assets/images/gallery-02-236.webp 236w",
+      "jpg": "assets/images/gallery-02-236.jpg 236w",
+      "fallback": "assets/images/gallery-02-236.jpg",
+      "sizes": "(min-width: 640px) 208px, calc(100vw - 48px)",
+      "width": 236,
+      "height": 433,
       "alt": "Retrato editorial en celebración",
       "caption": "02 / LA NOCHE"
     },
     {
-      "src": "assets/images/gallery-03.jpeg",
+      "webp": "assets/images/gallery-03-400.webp 400w, assets/images/gallery-03-735.webp 735w",
+      "jpg": "assets/images/gallery-03-400.jpg 400w, assets/images/gallery-03-735.jpg 735w",
+      "fallback": "assets/images/gallery-03-400.jpg",
+      "sizes": "(min-width: 640px) 208px, calc(100vw - 48px)",
+      "width": 735,
+      "height": 1103,
       "alt": "Detalle de celebración",
       "caption": "03 / EL ENCUENTRO"
     }

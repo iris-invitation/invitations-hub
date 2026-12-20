@@ -31,12 +31,6 @@ function renderContent(data) {
   setText('hero-date', `${data.event.dayNumber} · ${data.event.monthYear}`);
   setText('hero-city', data.event.city);
 
-  const heroImg = document.getElementById('hero-photo');
-  if (heroImg && data.honoree.heroPhoto) {
-    heroImg.src = data.honoree.heroPhoto;
-    heroImg.alt = data.honoree.heroPhotoAlt || data.honoree.firstName;
-  }
-
   // Manifiesto
   setText('manifesto-eyebrow', data.manifesto.eyebrow);
   setText('manifesto-quote', `“${data.manifesto.quote}”`);
@@ -81,12 +75,20 @@ function renderContent(data) {
         (photo, index) => `
         <figure class="gallery-card ${index === 1 ? 'gallery-card-offset' : ''}">
           <div class="aspect-[4/5] overflow-hidden border border-ink/15 bg-champagne">
-            <img
-              src="${photo.src}"
-              alt="${photo.alt}"
-              loading="lazy"
-              class="editorial-photo h-full w-full object-cover"
-            />
+            <picture>
+              <source type="image/webp" srcset="${photo.webp}" sizes="${photo.sizes}" />
+              <img
+                src="${photo.fallback}"
+                srcset="${photo.jpg}"
+                sizes="${photo.sizes}"
+                width="${photo.width}"
+                height="${photo.height}"
+                alt="${photo.alt}"
+                loading="lazy"
+                decoding="async"
+                class="editorial-photo h-full w-full object-cover"
+              />
+            </picture>
           </div>
           <figcaption class="mt-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ink/75">
             <span>${photo.caption}</span>

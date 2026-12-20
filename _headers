@@ -1,0 +1,25 @@
+# Cabeceras de seguridad para todo el sitio
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex, nofollow
+
+# Tipografías: contenido estable, caché de un año
+/mateo-cumpleanos/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sofia-cumpleanos/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imágenes optimizadas: 7 días frescas y revalidación en segundo plano
+/mateo-cumpleanos/assets/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+
+/sofia-cumpleanos/assets/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+
+# CSS y JS no llevan hash en el nombre: se dejan con la revalidación por
+# defecto de Cloudflare (max-age=0, must-revalidate + ETag) para que los
+# cambios se vean al instante.

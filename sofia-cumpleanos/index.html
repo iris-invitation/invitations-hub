@@ -3,37 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edición Especial · El Brindis del Año</title>
-
-  <!-- Google Fonts: Bodoni Moda + Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F6EFE6" />
+  <meta name="color-scheme" content="light" />
+  <title>El Brindis del Año · Valeria Mendoza — 19.12.2026</title>
+  <meta
+    name="description"
+    content="Valeria Mendoza celebra El Brindis del Año. Sábado 19 de diciembre de 2026, 20:30 hrs, Terraza & Salón La Cava, Tarija. Confirmá tu asistencia por WhatsApp."
   />
 
-  <!-- Tailwind CSS CDN + Tokens Editorial -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            champagne: '#F6EFE6',
-            blush: '#E8CFCB',
-            burgundy: '#5E1924',
-            ink: '#141112',
-          },
-          fontFamily: {
-            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="El Brindis del Año · Valeria Mendoza" />
+  <meta
+    property="og:description"
+    content="Edición especial · El Brindis del Año. Sábado 19 de diciembre de 2026 · 20:30 hrs · Terraza & Salón La Cava, Tarija."
+  />
+  <meta
+    property="og:url"
+    content="https://invitations-hub.irisinvitation100.workers.dev/sofia-cumpleanos/"
+  />
+  <meta
+    property="og:image"
+    content="https://invitations-hub.irisinvitation100.workers.dev/sofia-cumpleanos/assets/images/og-image.jpg"
+  />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Valeria Mendoza celebrando El Brindis del Año" />
+  <meta property="og:locale" content="es_BO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El Brindis del Año · Valeria Mendoza" />
+  <meta
+    name="twitter:image"
+    content="https://invitations-hub.irisinvitation100.workers.dev/sofia-cumpleanos/assets/images/og-image.jpg"
+  />
 
+  <!-- Tipografías autoalojadas -->
+  <link
+    rel="preload"
+    href="assets/fonts/bodoni-moda-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="assets/fonts/bodoni-moda-italic-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="assets/fonts/plus-jakarta-sans-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href="assets/images/hero-portrait-360.webp"
+    imagesrcset="assets/images/hero-portrait-360.webp 360w, assets/images/hero-portrait-457.webp 457w"
+    imagesizes="(min-width: 440px) 400px, calc(100vw - 40px)"
+    fetchpriority="high"
+  />
+
+  <!-- Tailwind compilado (sin CDN) + estilos del proyecto -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
@@ -69,12 +108,31 @@
       <div class="relative mt-8 flex flex-col items-center">
         <div class="editorial-frame relative w-full max-w-[360px] sm:max-w-[400px]">
           <div class="aspect-[4/5] w-full overflow-hidden border border-ink/15 bg-blush/40">
-            <img
-              id="hero-photo"
-              src="assets/images/hero-portrait.jpeg"
-              alt="Retrato de la cumpleañera"
-              class="editorial-photo h-full w-full object-cover"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcset="
+                  assets/images/hero-portrait-360.webp 360w,
+                  assets/images/hero-portrait-457.webp 457w
+                "
+                sizes="(min-width: 440px) 400px, calc(100vw - 40px)"
+              />
+              <img
+                id="hero-photo"
+                src="assets/images/hero-portrait-457.jpg"
+                srcset="
+                  assets/images/hero-portrait-360.jpg 360w,
+                  assets/images/hero-portrait-457.jpg 457w
+                "
+                sizes="(min-width: 440px) 400px, calc(100vw - 40px)"
+                alt="Retrato editorial de Valeria Mendoza"
+                width="457"
+                height="800"
+                fetchpriority="high"
+                decoding="async"
+                class="editorial-photo h-full w-full object-cover"
+              />
+            </picture>
           </div>
 
           <!-- Número de gran escala superpuesto en esquina inferior derecha -->

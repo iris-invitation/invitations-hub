@@ -1,0 +1,24 @@
+# Archivos que nunca deben subirse como assets públicos
+.git
+.gitignore
+.wrangler
+node_modules
+**/node_modules
+**/.DS_Store
+**/Thumbs.db
+
+# Archivos de configuración de Cloudflare (los lee el servidor, no se sirven)
+_headers
+_redirects
+.assetsignore
+
+# Documentación y tooling del repo
+README.md
+**/README.md
+package.json
+package-lock.json
+tailwind.config.js
+tailwind.input.css
+
+# Originales sin optimizar (fuera del deploy)
+sofia-cumpleanos/_source
